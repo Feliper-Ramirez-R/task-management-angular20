@@ -1,0 +1,53 @@
+<div class="task-card">
+
+    <h2>{{ task().title }}</h2>
+
+    <p>
+        {{ task().description }}
+    </p>
+
+    <p>
+        Due:
+        {{ task().dueDate }}
+    </p>
+
+    <span class="status">
+        {{ currentState() }}
+    </span>
+
+    <button (click)="toggleNotes()">
+
+        @if(expanded()) {
+        Hide Notes
+        } @else {
+        Show Notes
+        }
+
+    </button>
+
+    @if(expanded()) {
+
+    @defer {
+
+    <div class="notes">
+
+        @for(
+        note of task().notes;
+        track note
+        ) {
+
+        <p>{{ note }}</p>
+
+        }
+
+    </div>
+
+    } @placeholder {
+
+    <p>Loading notes...</p>
+
+    }
+
+    }
+
+</div>

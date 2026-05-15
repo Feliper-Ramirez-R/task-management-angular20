@@ -1,0 +1,23 @@
+.task-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(320px, 1fr));
+
+    gap: 20px;
+}
+
+.pagination {
+    margin-top: 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.pagination button {
+    background: #111827;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+}

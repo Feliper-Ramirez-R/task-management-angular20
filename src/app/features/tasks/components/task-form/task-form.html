@@ -1,0 +1,101 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+    <h2>Create Task</h2>
+
+    <div class="field">
+
+        <label>Title</label>
+
+        <input type="text" placeholder="Enter task title" formControlName="title" [class.invalid]="isInvalid('title')">
+
+    </div>
+
+    <div class="field">
+
+        <label>Description</label>
+
+        <textarea placeholder="Describe the task" formControlName="description"
+            [class.invalid]="isInvalid('description')">
+    </textarea>
+
+    </div>
+
+    <div class="field">
+
+        <label>Due Date</label>
+
+        <input type="date" formControlName="dueDate" [class.invalid]="isInvalid('dueDate')">
+
+    </div>
+
+    <div class="field">
+
+        <label>State</label>
+
+        <select formControlName="state" [class.invalid]="isInvalid('state')">
+
+            <option value="">
+                Select a state
+            </option>
+
+            @for(
+            state of store.states();
+            track state.id
+            ) {
+
+            <option [value]="state.name">
+
+                {{ state.name }}
+
+            </option>
+
+            }
+
+        </select>
+
+    </div>
+
+    <div class="notes-section" formArrayName="notes">
+
+        <h3 class="notes-title">
+            Notes
+        </h3>
+
+        @for(
+        note of notes.controls;
+        track $index
+        ) {
+
+        <div class="note-item">
+
+            <input [formControlName]="$index" placeholder="Write a note" [class.invalid]="note.invalid && note.touched">
+
+            <button type="button" class="remove-btn" (click)="removeNote($index)">
+
+                Remove
+
+            </button>
+
+        </div>
+
+        }
+
+    </div>
+
+    <div class="actions">
+
+        <button type="button" class="add-btn" (click)="addNote()">
+
+            Add Note
+
+        </button>
+
+        <button type="submit" class="submit-btn">
+
+            Save Task
+
+        </button>
+
+    </div>
+
+</form>

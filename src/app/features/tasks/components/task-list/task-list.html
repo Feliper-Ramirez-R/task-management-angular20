@@ -1,0 +1,36 @@
+<div class="task-list">
+
+    @if(store.paginatedTasks().length) {
+
+    @for(
+    task of store.paginatedTasks();
+    track task.id
+    ) {
+
+    <app-task [task]="task" />
+
+    }
+
+    } @else {
+
+    <p>No tasks found</p>
+
+    }
+
+</div>
+
+<div class="pagination">
+
+    <button (click)="store.prevPage()">
+        Prev
+    </button>
+
+    <span>
+        Page {{ store.currentPage() }}
+    </span>
+
+    <button (click)="store.nextPage()">
+        Next
+    </button>
+
+</div>
